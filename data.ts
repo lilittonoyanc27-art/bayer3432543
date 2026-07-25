@@ -1,0 +1,1101 @@
+import {
+  SoundLesson,
+  MinimalPair,
+  VocabularyWord,
+  PhraseItem,
+  ShortText,
+  TongueTwister,
+  QuizChoice,
+  QuizFindIncorrect,
+  AccentExercise,
+} from './types';
+
+export const SOUND_LESSONS: SoundLesson[] = [
+  {
+    id: 'lesson_j',
+    letter: 'J',
+    title: 'Буква J (Х)',
+    ruleExplanation:
+      'Буква J в испанском языке всегда произносится как твердый, глухой раскатистый звук, похожий на русское «х», но более глубокий и гортанный.',
+    words: [
+      { spanish: 'jamón', transcriptionRu: 'ха-МОН', stressedSyllable: 'món', tipRu: 'Звук J глухой и глубокий. Ударение на последний слог.' },
+      { spanish: 'jardín', transcriptionRu: 'хар-ДИН', stressedSyllable: 'dín', tipRu: 'Буква J произносится энергично из гортани.' },
+      { spanish: 'José', transcriptionRu: 'хо-СЕ', stressedSyllable: 'Sé', tipRu: 'Ударение на последний слог, J — твёрдое «х».' },
+      { spanish: 'rojo', transcriptionRu: 'РО-хо', stressedSyllable: 'ro', tipRu: 'R в начале слова раскатистая, J в середине твёрдая.' },
+      { spanish: 'hijo', transcriptionRu: 'И-хо', stressedSyllable: 'hi', tipRu: 'Буква H не читается совсем! Произносится просто «и-хо».' },
+    ],
+  },
+  {
+    id: 'lesson_g_ei',
+    letter: 'G (перед E, I)',
+    title: 'G перед E и I',
+    ruleExplanation:
+      'Перед буквами E и I буква G читается так же, как буква J — как глубокий испанский звук «х».',
+    words: [
+      { spanish: 'gente', transcriptionRu: 'ХЕН-те', stressedSyllable: 'gen', tipRu: 'G перед E звучит как «хен».' },
+      { spanish: 'gimnasio', transcriptionRu: 'хим-НА-сио', stressedSyllable: 'na', tipRu: 'G перед I произносится как «х».' },
+      { spanish: 'girasol', transcriptionRu: 'хи-ра-СОЛЬ', stressedSyllable: 'sol', tipRu: 'Звук Х твёрдый и чистый, R между гласными короткий.' },
+      { spanish: 'página', transcriptionRu: 'ПА-хи-на', stressedSyllable: 'pá', tipRu: 'Значок ударения над Á указывает на ударный первый слог.' },
+    ],
+  },
+  {
+    id: 'lesson_g_aou',
+    letter: 'G (перед A, O, U)',
+    title: 'G перед A, O, U',
+    ruleExplanation:
+      'Перед гласными A, O, U буква G произносится твердо, как русское «г».',
+    words: [
+      { spanish: 'gato', transcriptionRu: 'ГА-то', stressedSyllable: 'ga', tipRu: 'Твёрдый чистый звук Г.' },
+      { spanish: 'goma', transcriptionRu: 'ГО-ма', stressedSyllable: 'go', tipRu: 'Гласная O произносится отчётливо, не редуцируется в А.' },
+      { spanish: 'gusto', transcriptionRu: 'ГУС-то', stressedSyllable: 'gus', tipRu: 'Чёткое У и Т.' },
+      { spanish: 'amigo', transcriptionRu: 'а-МИ-го', stressedSyllable: 'mi', tipRu: 'Мягкий гласный И, твёрдое Г в конце.' },
+    ],
+  },
+  {
+    id: 'lesson_c_aou',
+    letter: 'C (перед A, O, U)',
+    title: 'C перед A, O, U',
+    ruleExplanation:
+      'Перед буквами A, O, U буква C читается как русское «к».',
+    words: [
+      { spanish: 'casa', transcriptionRu: 'КА-са', stressedSyllable: 'ca', tipRu: 'Звук К произносится без придыхания, А отчётливое.' },
+      { spanish: 'coche', transcriptionRu: 'КО-че', stressedSyllable: 'co', tipRu: 'Считается «ко-че», CH как русское «ч».' },
+      { spanish: 'comida', transcriptionRu: 'ко-МИ-да', stressedSyllable: 'mi', tipRu: 'O не превращается в А!' },
+      { spanish: 'escuela', transcriptionRu: 'эс-КУЭ-ла', stressedSyllable: 'cue', tipRu: 'UE читается слитно «уэ».' },
+    ],
+  },
+  {
+    id: 'lesson_c_ei',
+    letter: 'C (перед E, I)',
+    title: 'C перед E и I',
+    ruleExplanation:
+      'В Испании C перед E и I читается как межзубный звук [th] (как th в английском think). В Латинской Америке произносится как обычное «с».',
+    spainVsLatAmNote:
+      'Испания: cena = [th]эна | Латинская Америка: cena = сэна',
+    words: [
+      { spanish: 'cena', transcriptionRu: 'СЭ-на / THЭ-на', stressedSyllable: 'ce', tipRu: 'В Испании язык между зубами, в Латаме обычное С.' },
+      { spanish: 'cine', transcriptionRu: 'СИ-не / THИ-не', stressedSyllable: 'ci', tipRu: 'Чёткое И и Е на конце.' },
+      { spanish: 'cinco', transcriptionRu: 'СИН-ко / THИН-ко', stressedSyllable: 'cin', tipRu: 'Первая С — глухая, последняя C — «к».' },
+      { spanish: 'ciudad', transcriptionRu: 'сиу-ДАД / thиу-ДАД', stressedSyllable: 'dad', tipRu: 'D на конце слова произносится мягко.' },
+    ],
+  },
+  {
+    id: 'lesson_z',
+    letter: 'Z',
+    title: 'Буква Z',
+    ruleExplanation:
+      'Буква Z в испанском языке НИКОГДА не читается как русское «з»! В Испании это глухой межзубный звук [th], а в Латинской Америке — звук «с».',
+    spainVsLatAmNote:
+      'Испания: zapato = [th]апато | Латинская Америка: zapato = сапато',
+    words: [
+      { spanish: 'zapato', transcriptionRu: 'са-ПА-то / thа-ПА-то', stressedSyllable: 'pa', tipRu: 'Z не глушится и не превращается в З!' },
+      { spanish: 'zumo', transcriptionRu: 'СУ-мо / THУ-мо', stressedSyllable: 'zu', tipRu: 'Означает сок в Испании.' },
+      { spanish: 'azul', transcriptionRu: 'а-СУЛЬ / а-THУЛЬ', stressedSyllable: 'zul', tipRu: 'L на конце произносится твёрдо и чисто.' },
+      { spanish: 'luz', transcriptionRu: 'ЛУС / ЛУTH', stressedSyllable: 'luz', tipRu: 'Z на конце слова не звонкая.' },
+    ],
+  },
+  {
+    id: 'lesson_h',
+    letter: 'H',
+    title: 'Буква H (Немая)',
+    ruleExplanation:
+      'Буква H в испанском языке абсолютно НЕМАЯ. Она не читается ни в начале, ни в середине слов!',
+    words: [
+      { spanish: 'hola', transcriptionRu: 'О-ла', stressedSyllable: 'ho', tipRu: 'Никакого звук Х! Произносится просто «О-ла».' },
+      { spanish: 'hotel', transcriptionRu: 'о-ТЕЛЬ', stressedSyllable: 'tel', tipRu: 'Ударение на последний слог, H не читается.' },
+      { spanish: 'hospital', transcriptionRu: 'ос-пи-ТАЛЬ', stressedSyllable: 'tal', tipRu: 'Начинается с чистого гласного О.' },
+      { spanish: 'hermano', transcriptionRu: 'эр-МА-но', stressedSyllable: 'ma', tipRu: 'Читаем сразу со второго звука E.' },
+      { spanish: 'hacer', transcriptionRu: 'а-СЭР', stressedSyllable: 'cer', tipRu: 'H пролетаем, читаем а-сэр.' },
+    ],
+  },
+  {
+    id: 'lesson_nn',
+    letter: 'Ñ',
+    title: 'Буква Ñ (НЬ)',
+    ruleExplanation:
+      'Буква Ñ с тильдой сверху читается как мягкое русское «нь» с последующим гласным (как в словах «конь», «нью-йорк»).',
+    words: [
+      { spanish: 'niño', transcriptionRu: 'НИ-ньо', stressedSyllable: 'ni', tipRu: 'Мягкое НЬ с о на конце.' },
+      { spanish: 'niña', transcriptionRu: 'НИ-нья', stressedSyllable: 'ni', tipRu: 'Очень мягкое произношение.' },
+      { spanish: 'mañana', transcriptionRu: 'ма-НЬЯ-на', stressedSyllable: 'ña', tipRu: 'Ударение на средний слог ña.' },
+      { spanish: 'España', transcriptionRu: 'эс-ПА-нья', stressedSyllable: 'pa', tipRu: 'Буква Ñ звучит мягко и напевно.' },
+      { spanish: 'año', transcriptionRu: 'А-ньо', stressedSyllable: 'a', tipRu: 'Означает «год».' },
+    ],
+  },
+  {
+    id: 'lesson_ch',
+    letter: 'CH',
+    title: 'Сочетание CH (Ч)',
+    ruleExplanation:
+      'Сочетание CH читается как твёрдое и отчётливое русское «ч».',
+    words: [
+      { spanish: 'chico', transcriptionRu: 'ЧИ-ко', stressedSyllable: 'chi', tipRu: 'Четкое ЧИ.' },
+      { spanish: 'chica', transcriptionRu: 'ЧИ-ка', stressedSyllable: 'chi', tipRu: 'Окончание -ка.' },
+      { spanish: 'leche', transcriptionRu: 'ЛЕ-че', stressedSyllable: 'le', tipRu: 'Обе гласные E произносятся чётко.' },
+      { spanish: 'noche', transcriptionRu: 'НО-че', stressedSyllable: 'no', tipRu: 'Звук О не превращается в А.' },
+      { spanish: 'chocolate', transcriptionRu: 'чо-ко-ЛА-те', stressedSyllable: 'la', tipRu: 'Все O произносятся чётко!' },
+    ],
+  },
+  {
+    id: 'lesson_ll_y',
+    letter: 'LL и Y',
+    title: 'Буквы LL и Y',
+    ruleExplanation:
+      'Сочетание LL и буква Y на начальном уровне A1 произносятся близко к русскому «й» (например, calle = ка-йе, yo = йо). В некоторых странах (Аргентина) может звучать как «ж» или «ш».',
+    words: [
+      { spanish: 'pollo', transcriptionRu: 'ПО-йо', stressedSyllable: 'po', tipRu: 'Pollo (курица): LL = Й.' },
+      { spanish: 'calle', transcriptionRu: 'КА-йе', stressedSyllable: 'ca', tipRu: 'Мягкий переход ка-йе.' },
+      { spanish: 'silla', transcriptionRu: 'СИ-йа', stressedSyllable: 'si', tipRu: 'Silla (стул): LL = Й.' },
+      { spanish: 'yo', transcriptionRu: 'ЙО', stressedSyllable: 'yo', tipRu: 'Короткое энергичное ЙО.' },
+      { spanish: 'ayer', transcriptionRu: 'а-ЙЕР', stressedSyllable: 'yer', tipRu: 'Ударение на слог yer.' },
+    ],
+  },
+  {
+    id: 'lesson_r_rr',
+    letter: 'R и RR',
+    title: 'Буквы R и RR (Раскатистый R)',
+    ruleExplanation:
+      'Одна буква R между гласными (pero, caro) произносится КОРОТКО: язык касается нёба один раз. Двойная RR (perro, carro) или R в начале слова (rojo, rey) произносится СИЛЬНО и РАСКАТИСТО!',
+    words: [
+      { spanish: 'caro', transcriptionRu: 'КА-ро', stressedSyllable: 'ca', tipRu: 'Один касательный удар языком (дорогой).' },
+      { spanish: 'carro', transcriptionRu: 'КА-РРО', stressedSyllable: 'ca', tipRu: 'Длительный вибрационный раскат RR (машина).' },
+      { spanish: 'pero', transcriptionRu: 'ПЕ-ро', stressedSyllable: 'pe', tipRu: 'Короткий звук R (но).' },
+      { spanish: 'perro', transcriptionRu: 'ПЕ-РРО', stressedSyllable: 'pe', tipRu: 'Сильный раскатистый звук RR (собака).' },
+      { spanish: 'para', transcriptionRu: 'ПА-ра', stressedSyllable: 'pa', tipRu: 'Короткое однократное R.' },
+      { spanish: 'correr', transcriptionRu: 'ко-РРЕР', stressedSyllable: 'rer', tipRu: 'RR вибрационный, R в конце слова четкий.' },
+    ],
+  },
+  {
+    id: 'lesson_qu',
+    letter: 'QU',
+    title: 'Сочетание QU (К)',
+    ruleExplanation:
+      'В сочетании QU буква U НИКОГДА не читается! QU произносится просто как «к» перед гласными E и I.',
+    words: [
+      { spanish: 'queso', transcriptionRu: 'КЕ-со', stressedSyllable: 'que', tipRu: 'Не куэсо! Буква U здесь не читается вовсе.' },
+      { spanish: 'quince', transcriptionRu: 'КИН-се / КИН-thе', stressedSyllable: 'quin', tipRu: 'Читается «кин-се».' },
+      { spanish: 'querer', transcriptionRu: 'ке-РЕР', stressedSyllable: 'rer', tipRu: 'Произносится ке-рер.' },
+      { spanish: 'pequeño', transcriptionRu: 'пе-КЕ-ньо', stressedSyllable: 'que', tipRu: 'QU = к, Ñ = нь.' },
+    ],
+  },
+  {
+    id: 'lesson_gu',
+    letter: 'GU',
+    title: 'Сочетание GU',
+    ruleExplanation:
+      'В сочетаниях GUE и GUI буква U не произносится (читается «ге», «ги»). Если U стоит перед A (gua) или O (guo), U читается как короткое «у».',
+    words: [
+      { spanish: 'guitarra', transcriptionRu: 'ги-ТА-рра', stressedSyllable: 'tar', tipRu: 'U не читается (ги-та-рра).' },
+      { spanish: 'guerra', transcriptionRu: 'ГЕ-рра', stressedSyllable: 'gue', tipRu: 'Буква U немая (ге-рра).' },
+      { spanish: 'guía', transcriptionRu: 'ГИ-а', stressedSyllable: 'guí', tipRu: 'Читается как ГИ.' },
+      { spanish: 'águila', transcriptionRu: 'А-ги-ла', stressedSyllable: 'á', tipRu: 'Ударение на первый слог.' },
+    ],
+  },
+  {
+    id: 'lesson_gue_dots',
+    letter: 'GÜ',
+    title: 'Сочетание GÜ (Две точки)',
+    ruleExplanation:
+      'Две точки над U (диерезис: GÜ) показывают, что буква U ОБЯЗАТЕЛЬНО ПРОИЗНОСИТСЯ как «у»!',
+    words: [
+      { spanish: 'pingüino', transcriptionRu: 'пин-ГУИ-но', stressedSyllable: 'güi', tipRu: 'Две точки заставляют произносить звук У!' },
+      { spanish: 'bilingüe', transcriptionRu: 'би-ЛИН-гуэ', stressedSyllable: 'lin', tipRu: 'Буква U произносится отчётливо.' },
+      { spanish: 'vergüenza', transcriptionRu: 'вер-ГУЭН-са', stressedSyllable: 'güen', tipRu: 'Две точки означают произношение У.' },
+    ],
+  },
+  {
+    id: 'lesson_bv',
+    letter: 'B и V',
+    title: 'Буквы B и V',
+    ruleExplanation:
+      'В испанском языке буквы B и V произносятся практически одинаково! В начале слова это губно-губной звук [б], в середине — более мягкий проходной звук.',
+    words: [
+      { spanish: 'boca', transcriptionRu: 'БО-ка', stressedSyllable: 'bo', tipRu: 'Твёрдый губной B.' },
+      { spanish: 'vino', transcriptionRu: 'БИ-но', stressedSyllable: 'vi', tipRu: 'V читается почти как B (би-но)!' },
+      { spanish: 'beber', transcriptionRu: 'бе-БЕР', stressedSyllable: 'ber', tipRu: 'Обе буквы произносятся губами.' },
+      { spanish: 'vivir', transcriptionRu: 'би-БИР', stressedSyllable: 'vir', tipRu: 'Буква V не произносится как русское В с зубами!' },
+      { spanish: 'vaca', transcriptionRu: 'БА-ка', stressedSyllable: 'va', tipRu: 'Звучит как ба-ка.' },
+    ],
+  },
+];
+
+export const MINIMAL_PAIRS: MinimalPair[] = [
+  {
+    id: 'mp_pero_perro',
+    word1: {
+      spanish: 'pero',
+      ipa: '[peɾo]',
+      transcriptionRu: 'ПЕ-ро',
+      meaningTipRu: 'но (союз)',
+    },
+    word2: {
+      spanish: 'perro',
+      ipa: '[pero]',
+      transcriptionRu: 'ПЕ-РРО',
+      meaningTipRu: 'собака',
+    },
+    differenceExplanationRu:
+      'В слове pero звук R короткий — кончик языка лишь один раз быстро касается нёба. В слове perro звук RR сильно вибрационный и раскатистый!',
+  },
+  {
+    id: 'mp_caro_carro',
+    word1: {
+      spanish: 'caro',
+      ipa: '[kaɾo]',
+      transcriptionRu: 'КА-ро',
+      meaningTipRu: 'дорогой',
+    },
+    word2: {
+      spanish: 'carro',
+      ipa: '[karo]',
+      transcriptionRu: 'КА-РРО',
+      meaningTipRu: 'машина / тележка',
+    },
+    differenceExplanationRu:
+      'Одно R в caro произносится быстро и легко (один удар). Двойное RR в carro требовательно к раскату кончика языка.',
+  },
+  {
+    id: 'mp_coro_corro',
+    word1: {
+      spanish: 'coro',
+      ipa: '[koɾo]',
+      transcriptionRu: 'КО-ро',
+      meaningTipRu: 'хор',
+    },
+    word2: {
+      spanish: 'corro',
+      ipa: '[koro]',
+      transcriptionRu: 'КО-РРО',
+      meaningTipRu: 'я бегу',
+    },
+    differenceExplanationRu:
+      'В coro один короткий звук R. В corro долгое вибрационное RR.',
+  },
+  {
+    id: 'mp_para_parra',
+    word1: {
+      spanish: 'para',
+      ipa: '[paɾa]',
+      transcriptionRu: 'ПА-ра',
+      meaningTipRu: 'для / чтобы',
+    },
+    word2: {
+      spanish: 'parra',
+      ipa: '[para]',
+      transcriptionRu: 'ПА-РРА',
+      meaningTipRu: 'виноградная лоза',
+    },
+    differenceExplanationRu:
+      'Сравните однократный контакт языка в para с продолжительной вибрацией в parra.',
+  },
+  {
+    id: 'mp_casa_caza',
+    word1: {
+      spanish: 'casa',
+      ipa: '[kasa]',
+      transcriptionRu: 'КА-са',
+      meaningTipRu: 'дом',
+    },
+    word2: {
+      spanish: 'caza',
+      ipa: '[kaθa]',
+      transcriptionRu: 'КА-thа (Испания) / КА-са (Латам)',
+      meaningTipRu: 'охота',
+    },
+    differenceExplanationRu:
+      'В Испании casa произносится со звуком С, а caza — с межзубным TH (как think в английском). В Латинской Америке звучат одинаково.',
+  },
+  {
+    id: 'mp_callo_cayo',
+    word1: {
+      spanish: 'calló',
+      ipa: '[kaˈʝo]',
+      transcriptionRu: 'ка-ЙО',
+      meaningTipRu: 'замолчал',
+    },
+    word2: {
+      spanish: 'cayó',
+      ipa: '[kaˈʝo]',
+      transcriptionRu: 'ка-ЙО',
+      meaningTipRu: 'упал',
+    },
+    differenceExplanationRu:
+      'В стандартной фонетике LL и Y произносятся очень близко, но значение слов различается. Обратите внимание на финальное ударение на Ó!',
+  },
+];
+
+export const VOCABULARY_A1: VocabularyWord[] = [
+  // Семья
+  { id: 'v1', category: 'Семья', spanish: 'madre', syllables: ['ma', 'dre'], stressedIndex: 0, transcriptionRu: 'МА-дрэ', difficultSoundTipRu: 'Чёткое А, мягкая D.' },
+  { id: 'v2', category: 'Семья', spanish: 'padre', syllables: ['pa', 'dre'], stressedIndex: 0, transcriptionRu: 'ПА-дрэ', difficultSoundTipRu: 'Первый слог под ударением.' },
+  { id: 'v3', category: 'Семья', spanish: 'hijo', syllables: ['hi', 'jo'], stressedIndex: 0, transcriptionRu: 'И-хо', difficultSoundTipRu: 'Буква H не читается, J — твёрдое Х.' },
+  { id: 'v4', category: 'Семья', spanish: 'hija', syllables: ['hi', 'ja'], stressedIndex: 0, transcriptionRu: 'И-ха', difficultSoundTipRu: 'H немая, J как Х.' },
+  { id: 'v5', category: 'Семья', spanish: 'hermano', syllables: ['her', 'ma', 'no'], stressedIndex: 1, transcriptionRu: 'эр-МА-но', difficultSoundTipRu: 'Начинаем со звука Э, H пролетаем.' },
+  { id: 'v6', category: 'Семья', spanish: 'hermana', syllables: ['her', 'ma', 'na'], stressedIndex: 1, transcriptionRu: 'эр-МА-на', difficultSoundTipRu: 'Ударение на ma.' },
+  { id: 'v7', category: 'Семья', spanish: 'abuelo', syllables: ['a', 'bue', 'lo'], stressedIndex: 1, transcriptionRu: 'а-БУЭ-ло', difficultSoundTipRu: 'UE читается слитно «уэ».' },
+  { id: 'v8', category: 'Семья', spanish: 'abuela', syllables: ['a', 'bue', 'la'], stressedIndex: 1, transcriptionRu: 'а-БУЭ-ла', difficultSoundTipRu: 'Чёткий оглас L.' },
+  { id: 'v9', category: 'Семья', spanish: 'familia', syllables: ['fa', 'mi', 'lia'], stressedIndex: 1, transcriptionRu: 'фа-МИ-лиа', difficultSoundTipRu: 'IA в конце слитно.' },
+  { id: 'v10', category: 'Семья', spanish: 'tío', syllables: ['tí', 'o'], stressedIndex: 0, transcriptionRu: 'ТИ-о', difficultSoundTipRu: 'Значок ударения над Í разделяет слоги.' },
+
+  // Школа
+  { id: 'v11', category: 'Школа', spanish: 'escuela', syllables: ['es', 'cue', 'la'], stressedIndex: 1, transcriptionRu: 'эс-КУЭ-ла', difficultSoundTipRu: 'C перед U как К, UE слитно.' },
+  { id: 'v12', category: 'Школа', spanish: 'profesor', syllables: ['pro', 'fe', 'sor'], stressedIndex: 2, transcriptionRu: 'про-фе-СОР', difficultSoundTipRu: 'Ударение на последний слог sor!' },
+  { id: 'v13', category: 'Школа', spanish: 'libro', syllables: ['li', 'bro'], stressedIndex: 0, transcriptionRu: 'ЛИ-бро', difficultSoundTipRu: 'Твёрдое БР.' },
+  { id: 'v14', category: 'Школа', spanish: 'lápiz', syllables: ['lá', 'piz'], stressedIndex: 0, transcriptionRu: 'ЛА-пис / ЛА-пиth', difficultSoundTipRu: 'Значок ударения над Á, Z на конце.' },
+  { id: 'v15', category: 'Школа', spanish: 'clase', syllables: ['cla', 'se'], stressedIndex: 0, transcriptionRu: 'КЛА-сэ', difficultSoundTipRu: 'Чёткая E на конце.' },
+  { id: 'v16', category: 'Школа', spanish: 'estudiante', syllables: ['es', 'tu', 'dian', 'te'], stressedIndex: 2, transcriptionRu: 'эс-ту-ДИАН-тэ', difficultSoundTipRu: 'IAN произносится слитно.' },
+  { id: 'v17', category: 'Школа', spanish: 'cuaderno', syllables: ['cua', 'der', 'no'], stressedIndex: 1, transcriptionRu: 'куа-ДЭР-но', difficultSoundTipRu: 'CUA читается «куа».' },
+  { id: 'v18', category: 'Школа', spanish: 'bolígrafo', syllables: ['bo', 'lí', 'gra', 'fo'], stressedIndex: 1, transcriptionRu: 'бо-ЛИ-гра-фо', difficultSoundTipRu: 'Ударение на í.' },
+  { id: 'v19', category: 'Школа', spanish: 'mochila', syllables: ['mo', 'chi', 'la'], stressedIndex: 1, transcriptionRu: 'мо-ЧИ-ла', difficultSoundTipRu: 'CH как русское Ч.' },
+  { id: 'v20', category: 'Школа', spanish: 'examen', syllables: ['e', 'xa', 'men'], stressedIndex: 1, transcriptionRu: 'эК-СА-мэн', difficultSoundTipRu: 'X читается как кс.' },
+
+  // Дом
+  { id: 'v21', category: 'Дом', spanish: 'casa', syllables: ['ca', 'sa'], stressedIndex: 0, transcriptionRu: 'КА-са', difficultSoundTipRu: 'C перед A как К.' },
+  { id: 'v22', category: 'Дом', spanish: 'mesa', syllables: ['me', 'sa'], stressedIndex: 0, transcriptionRu: 'МЕ-са', difficultSoundTipRu: 'S произносится как глухое С.' },
+  { id: 'v23', category: 'Дом', spanish: 'silla', syllables: ['si', 'lla'], stressedIndex: 0, transcriptionRu: 'СИ-йа', difficultSoundTipRu: 'LL как Й.' },
+  { id: 'v24', category: 'Дом', spanish: 'puerta', syllables: ['puer', 'ta'], stressedIndex: 0, transcriptionRu: 'ПУЭР-та', difficultSoundTipRu: 'UE читается «уэ».' },
+  { id: 'v25', category: 'Дом', spanish: 'ventana', syllables: ['ven', 'ta', 'na'], stressedIndex: 1, transcriptionRu: 'бен-ТА-на', difficultSoundTipRu: 'V в начале произносится как Б!' },
+  { id: 'v26', category: 'Дом', spanish: 'cocina', syllables: ['co', 'ci', 'na'], stressedIndex: 1, transcriptionRu: 'ко-СИ-на / ко-THИ-на', difficultSoundTipRu: 'Первая C — К, вторая C перед I — С/TH.' },
+  { id: 'v27', category: 'Дом', spanish: 'cama', syllables: ['ca', 'ma'], stressedIndex: 0, transcriptionRu: 'КА-ма', difficultSoundTipRu: 'Просто и чётко.' },
+  { id: 'v28', category: 'Дом', spanish: 'baño', syllables: ['ba', 'ño'], stressedIndex: 0, transcriptionRu: 'БА-ньо', difficultSoundTipRu: 'Ñ читается как мягкое нь.' },
+  { id: 'v29', category: 'Дом', spanish: 'jardín', syllables: ['jar', 'dín'], stressedIndex: 1, transcriptionRu: 'хар-ДИН', difficultSoundTipRu: 'J = твёрдое Х, Í с ударением.' },
+  { id: 'v30', category: 'Дом', spanish: 'piso', syllables: ['pi', 'so'], stressedIndex: 0, transcriptionRu: 'ПИ-со', difficultSoundTipRu: 'Означает «этаж» или «квартира».' },
+
+  // Еда
+  { id: 'v31', category: 'Еда', spanish: 'agua', syllables: ['a', 'gua'], stressedIndex: 0, transcriptionRu: 'А-гуа', difficultSoundTipRu: 'GU перед A произносится как «гуа».' },
+  { id: 'v32', category: 'Еда', spanish: 'pan', syllables: ['pan'], stressedIndex: 0, transcriptionRu: 'ПАН', difficultSoundTipRu: 'Один слог, чёткое А.' },
+  { id: 'v33', category: 'Еда', spanish: 'leche', syllables: ['le', 'che'], stressedIndex: 0, transcriptionRu: 'ЛЕ-че', difficultSoundTipRu: 'CH как Ч.' },
+  { id: 'v34', category: 'Еда', spanish: 'fruta', syllables: ['fru', 'ta'], stressedIndex: 0, transcriptionRu: 'ФРУ-та', difficultSoundTipRu: 'Простой прозрачный звук.' },
+  { id: 'v35', category: 'Еда', spanish: 'manzana', syllables: ['man', 'za', 'na'], stressedIndex: 1, transcriptionRu: 'ман-СА-на / ман-THА-на', difficultSoundTipRu: 'Z читается как С или TH.' },
+  { id: 'v36', category: 'Еда', spanish: 'queso', syllables: ['que', 'so'], stressedIndex: 0, transcriptionRu: 'КЕ-со', difficultSoundTipRu: 'QU произносится К, U не читается!' },
+  { id: 'v37', category: 'Еда', spanish: 'jamón', syllables: ['ja', 'món'], stressedIndex: 1, transcriptionRu: 'ха-МОН', difficultSoundTipRu: 'J = твёрдое Х, ударение на последний слог.' },
+  { id: 'v38', category: 'Еда', spanish: 'carne', syllables: ['car', 'ne'], stressedIndex: 0, transcriptionRu: 'КАР-нэ', difficultSoundTipRu: 'R короткий.' },
+  { id: 'v39', category: 'Еда', spanish: 'arroz', syllables: ['a', 'rroz'], stressedIndex: 1, transcriptionRu: 'а-РРОС / а-РРОTH', difficultSoundTipRu: 'RR раскатистая, Z на конце.' },
+  { id: 'v40', category: 'Еда', spanish: 'sopa', syllables: ['so', 'pa'], stressedIndex: 0, transcriptionRu: 'СО-па', difficultSoundTipRu: 'O не акает.' },
+
+  // Животные
+  { id: 'v41', category: 'Животные', spanish: 'perro', syllables: ['pe', 'rro'], stressedIndex: 0, transcriptionRu: 'ПЕ-РРО', difficultSoundTipRu: 'RR сильно раскатистое.' },
+  { id: 'v42', category: 'Животные', spanish: 'gato', syllables: ['ga', 'to'], stressedIndex: 0, transcriptionRu: 'ГА-то', difficultSoundTipRu: 'G перед A как Г.' },
+  { id: 'v43', category: 'Животные', spanish: 'pájaro', syllables: ['pá', 'ja', 'ro'], stressedIndex: 0, transcriptionRu: 'ПА-ха-ро', difficultSoundTipRu: 'Ударение на первый слог, J как Х.' },
+  { id: 'v44', category: 'Животные', spanish: 'pez', syllables: ['pez'], stressedIndex: 0, transcriptionRu: 'ПЕС / ПЕТН', difficultSoundTipRu: 'E чистая.' },
+  { id: 'v45', category: 'Животные', spanish: 'caballo', syllables: ['ca', 'ba', 'llo'], stressedIndex: 1, transcriptionRu: 'ка-БА-йо', difficultSoundTipRu: 'LL читается как Й.' },
+  { id: 'v46', category: 'Животные', spanish: 'vaca', syllables: ['va', 'ca'], stressedIndex: 0, transcriptionRu: 'БА-ка', difficultSoundTipRu: 'V произносится как Б!' },
+  { id: 'v47', category: 'Животные', spanish: 'oso', syllables: ['o', 'so'], stressedIndex: 0, transcriptionRu: 'О-со', difficultSoundTipRu: 'Два гласных O чёткие.' },
+  { id: 'v48', category: 'Животные', spanish: 'león', syllables: ['le', 'ón'], stressedIndex: 1, transcriptionRu: 'ле-ОН', difficultSoundTipRu: 'Ударение на Ó.' },
+  { id: 'v49', category: 'Животные', spanish: 'pingüino', syllables: ['pin', 'güi', 'no'], stressedIndex: 1, transcriptionRu: 'пин-ГУИ-но', difficultSoundTipRu: 'Две точки GÜ обязывают произнести У!' },
+  { id: 'v50', category: 'Животные', spanish: 'conejo', syllables: ['co', 'ne', 'jo'], stressedIndex: 1, transcriptionRu: 'ко-НЕ-хо', difficultSoundTipRu: 'J как Х.' },
+
+  // Город
+  { id: 'v51', category: 'Город', spanish: 'ciudad', syllables: ['ciu', 'dad'], stressedIndex: 1, transcriptionRu: 'сиу-ДАД / thиу-ДАД', difficultSoundTipRu: 'D на конце слов смягчается.' },
+  { id: 'v52', category: 'Город', spanish: 'calle', syllables: ['ca', 'lle'], stressedIndex: 0, transcriptionRu: 'КА-йе', difficultSoundTipRu: 'LL как Й.' },
+  { id: 'v53', category: 'Город', spanish: 'parque', syllables: ['par', 'que'], stressedIndex: 0, transcriptionRu: 'ПАР-ке', difficultSoundTipRu: 'QU как К, U не читается.' },
+  { id: 'v54', category: 'Город', spanish: 'plaza', syllables: ['pla', 'za'], stressedIndex: 0, transcriptionRu: 'ПЛА-са / ПЛА-thа', difficultSoundTipRu: 'Z как С или TH.' },
+  { id: 'v55', category: 'Город', spanish: 'tienda', syllables: ['tien', 'da'], stressedIndex: 0, transcriptionRu: 'ТИЕН-да', difficultSoundTipRu: 'IE читается «ие».' },
+  { id: 'v56', category: 'Город', spanish: 'hotel', syllables: ['ho', 'tel'], stressedIndex: 1, transcriptionRu: 'о-ТЕЛЬ', difficultSoundTipRu: 'H немая, ударение на tel.' },
+  { id: 'v57', category: 'Город', spanish: 'hospital', syllables: ['hos', 'pi', 'tal'], stressedIndex: 2, transcriptionRu: 'ос-пи-ТАЛЬ', difficultSoundTipRu: 'H немая, L твёрдое.' },
+  { id: 'v58', category: 'Город', spanish: 'cine', syllables: ['ci', 'ne'], stressedIndex: 0, transcriptionRu: 'СИ-не / THИ-не', difficultSoundTipRu: 'C перед I как С/TH.' },
+  { id: 'v59', category: 'Город', spanish: 'banco', syllables: ['ban', 'co'], stressedIndex: 0, transcriptionRu: 'БАН-ко', difficultSoundTipRu: 'C перед O как К.' },
+  { id: 'v60', category: 'Город', spanish: 'museo', syllables: ['mu', 'se', 'o'], stressedIndex: 1, transcriptionRu: 'му-СЕ-о', difficultSoundTipRu: 'Три слога.' },
+
+  // Транспорт
+  { id: 'v61', category: 'Транспорт', spanish: 'coche', syllables: ['co', 'che'], stressedIndex: 0, transcriptionRu: 'КО-че', difficultSoundTipRu: 'CH как Ч.' },
+  { id: 'v62', category: 'Транспорт', spanish: 'autobús', syllables: ['au', 'to', 'bús'], stressedIndex: 2, transcriptionRu: 'ау-то-БУС', difficultSoundTipRu: 'Ударение на последний слог bús.' },
+  { id: 'v63', category: 'Транспорт', spanish: 'tren', syllables: ['tren'], stressedIndex: 0, transcriptionRu: 'ТРЕН', difficultSoundTipRu: 'Один слог.' },
+  { id: 'v64', category: 'Транспорт', spanish: 'avión', syllables: ['a', 'vión'], stressedIndex: 1, transcriptionRu: 'а-БИОН', difficultSoundTipRu: 'V звучит как Б!' },
+  { id: 'v65', category: 'Транспорт', spanish: 'bici', syllables: ['bi', 'ci'], stressedIndex: 0, transcriptionRu: 'БИ-си / БИ-thи', difficultSoundTipRu: 'Сокращение от bicicleta.' },
+  { id: 'v66', category: 'Транспорт', spanish: 'metro', syllables: ['me', 'tro'], stressedIndex: 0, transcriptionRu: 'МЕ-тро', difficultSoundTipRu: 'Твёрдое ТР.' },
+  { id: 'v67', category: 'Транспорт', spanish: 'taxi', syllables: ['ta', 'xi'], stressedIndex: 0, transcriptionRu: 'ТА-кси', difficultSoundTipRu: 'X как кси.' },
+  { id: 'v68', category: 'Транспорт', spanish: 'barco', syllables: ['bar', 'co'], stressedIndex: 0, transcriptionRu: 'БАР-ко', difficultSoundTipRu: 'Чистое АР.' },
+  { id: 'v69', category: 'Транспорт', spanish: 'camión', syllables: ['ca', 'mión'], stressedIndex: 1, transcriptionRu: 'ка-МИОН', difficultSoundTipRu: 'Ударение на Ó.' },
+  { id: 'v70', category: 'Транспорт', spanish: 'vuelo', syllables: ['vue', 'lo'], stressedIndex: 0, transcriptionRu: 'БУЭ-ло', difficultSoundTipRu: 'V в начале как Б.' },
+
+  // Погода
+  { id: 'v71', category: 'Погода', spanish: 'sol', syllables: ['sol'], stressedIndex: 0, transcriptionRu: 'СОЛЬ', difficultSoundTipRu: 'L на конце смягченная.' },
+  { id: 'v72', category: 'Погода', spanish: 'nube', syllables: ['nu', 'be'], stressedIndex: 0, transcriptionRu: 'НУ-бе', difficultSoundTipRu: 'Чистое У, твёрдое Б.' },
+  { id: 'v73', category: 'Погода', spanish: 'viento', syllables: ['vien', 'to'], stressedIndex: 0, transcriptionRu: 'БИЕН-то', difficultSoundTipRu: 'V читается как Б.' },
+  { id: 'v74', category: 'Погода', spanish: 'calor', syllables: ['ca', 'lor'], stressedIndex: 1, transcriptionRu: 'ка-ЛОР', difficultSoundTipRu: 'Ударение на lor.' },
+  { id: 'v75', category: 'Погода', spanish: 'frío', syllables: ['frí', 'o'], stressedIndex: 0, transcriptionRu: 'ФРИ-о', difficultSoundTipRu: 'Í с ударением.' },
+  { id: 'v76', category: 'Погода', spanish: 'nieve', syllables: ['nie', 've'], stressedIndex: 0, transcriptionRu: 'НИЕ-бе', difficultSoundTipRu: 'V произносится как Б.' },
+
+  // Числа
+  { id: 'v77', category: 'Числа', spanish: 'uno', syllables: ['u', 'no'], stressedIndex: 0, transcriptionRu: 'У-но', difficultSoundTipRu: 'Один.' },
+  { id: 'v78', category: 'Числа', spanish: 'dos', syllables: ['dos'], stressedIndex: 0, transcriptionRu: 'ДОС', difficultSoundTipRu: 'Два.' },
+  { id: 'v79', category: 'Числа', spanish: 'tres', syllables: ['tres'], stressedIndex: 0, transcriptionRu: 'ТРЕС', difficultSoundTipRu: 'Три.' },
+  { id: 'v80', category: 'Числа', spanish: 'cuatro', syllables: ['cua', 'tro'], stressedIndex: 0, transcriptionRu: 'КУА-тро', difficultSoundTipRu: 'Четыре.' },
+  { id: 'v81', category: 'Числа', spanish: 'cinco', syllables: ['cin', 'co'], stressedIndex: 0, transcriptionRu: 'СИН-ко / THИН-ко', difficultSoundTipRu: 'Пять.' },
+  { id: 'v82', category: 'Числа', spanish: 'seis', syllables: ['seis'], stressedIndex: 0, transcriptionRu: 'СЕЙС', difficultSoundTipRu: 'Шесть.' },
+  { id: 'v83', category: 'Числа', spanish: 'siete', syllables: ['sie', 'te'], stressedIndex: 0, transcriptionRu: 'СИЕ-те', difficultSoundTipRu: 'Семь.' },
+  { id: 'v84', category: 'Числа', spanish: 'ocho', syllables: ['o', 'cho'], stressedIndex: 0, transcriptionRu: 'О-чо', difficultSoundTipRu: 'Восемь. CH как Ч.' },
+  { id: 'v85', category: 'Числа', spanish: 'nueve', syllables: ['nue', 've'], stressedIndex: 0, transcriptionRu: 'НУЭ-бе', difficultSoundTipRu: 'Девять. V как Б.' },
+  { id: 'v86', category: 'Числа', spanish: 'diez', syllables: ['diez'], stressedIndex: 0, transcriptionRu: 'ДИЕС / ДИЕТН', difficultSoundTipRu: 'Десять. Z на конце.' },
+
+  // Цвета
+  { id: 'v87', category: 'Цвета', spanish: 'rojo', syllables: ['ro', 'jo'], stressedIndex: 0, transcriptionRu: 'РО-хо', difficultSoundTipRu: 'Красный. R раскатистая, J как Х.' },
+  { id: 'v88', category: 'Цвета', spanish: 'azul', syllables: ['a', 'zul'], stressedIndex: 1, transcriptionRu: 'а-СУЛЬ / а-THУЛЬ', difficultSoundTipRu: 'Синий. Z как С или TH.' },
+  { id: 'v89', category: 'Цвета', spanish: 'verde', syllables: ['ver', 'de'], stressedIndex: 0, transcriptionRu: 'БЕР-де', difficultSoundTipRu: 'Зеленый. V в начале как Б.' },
+  { id: 'v90', category: 'Цвета', spanish: 'amarillo', syllables: ['a', 'ma', 'ri', 'llo'], stressedIndex: 2, transcriptionRu: 'а-ма-РИ-йо', difficultSoundTipRu: 'Желтый. LL как Й.' },
+  { id: 'v91', category: 'Цвета', spanish: 'blanco', syllables: ['blan', 'co'], stressedIndex: 0, transcriptionRu: 'БЛАН-ко', difficultSoundTipRu: 'Белый.' },
+  { id: 'v92', category: 'Цвета', spanish: 'negro', syllables: ['ne', 'gro'], stressedIndex: 0, transcriptionRu: 'НЕ-гро', difficultSoundTipRu: 'Черный.' },
+
+  // Действия
+  { id: 'v93', category: 'Действия', spanish: 'hablar', syllables: ['ha', 'blar'], stressedIndex: 1, transcriptionRu: 'а-БЛАР', difficultSoundTipRu: 'Говорить. H немая!' },
+  { id: 'v94', category: 'Действия', spanish: 'comer', syllables: ['co', 'mer'], stressedIndex: 1, transcriptionRu: 'ко-МЕР', difficultSoundTipRu: 'Есть (кушать).' },
+  { id: 'v95', category: 'Действия', spanish: 'vivir', syllables: ['vi', 'vir'], stressedIndex: 1, transcriptionRu: 'би-БИР', difficultSoundTipRu: 'Жить. Обе V произносятся Б.' },
+  { id: 'v96', category: 'Действия', spanish: 'hacer', syllables: ['ha', 'cer'], stressedIndex: 1, transcriptionRu: 'а-СЭР / а-THЭР', difficultSoundTipRu: 'Делать. H немая.' },
+  { id: 'v97', category: 'Действия', spanish: 'quere', syllables: ['que', 'rer'], stressedIndex: 1, transcriptionRu: 'ке-РЕР', difficultSoundTipRu: 'Хотеть. QU = К.' },
+  { id: 'v98', category: 'Действия', spanish: 'correr', syllables: ['co', 'rrer'], stressedIndex: 1, transcriptionRu: 'ко-РРЕР', difficultSoundTipRu: 'Бегать. RR раскатистое.' },
+  { id: 'v99', category: 'Действия', spanish: 'jugar', syllables: ['ju', 'gar'], stressedIndex: 1, transcriptionRu: 'ху-ГАР', difficultSoundTipRu: 'Играть. J = Х, G = Г.' },
+  { id: 'v100', category: 'Действия', spanish: 'escribir', syllables: ['es', 'cri', 'bir'], stressedIndex: 2, transcriptionRu: 'эс-кри-БИР', difficultSoundTipRu: 'Писать. B чистая.' },
+];
+
+export const PHRASES_A1: PhraseItem[] = [
+  {
+    id: 'p1',
+    spanish: 'Hola, me llamo Carlos.',
+    chunks: ['Hola', 'me llamo', 'Carlos.'],
+    transcriptionRu: 'О-ла, ме ЙА-мо КАР-лос.',
+    stressGuideRu: 'О-ла / ме ЙА-мо / КАР-лос',
+    intonationNoteRu: 'H не читается! LL в llamo звучит как Й.',
+  },
+  {
+    id: 'p2',
+    spanish: 'Vivo en Madrid.',
+    chunks: ['Vivo', 'en Madrid.'],
+    transcriptionRu: 'БИ-бо эн ма-ДРИД.',
+    stressGuideRu: 'БИ-бо / эн ма-ДРИД',
+    intonationNoteRu: 'Обе букв V в Vivo произносятся как Б.',
+  },
+  {
+    id: 'p3',
+    spanish: 'Tengo doce años.',
+    chunks: ['Tengo', 'doce años.'],
+    transcriptionRu: 'ТЕН-го ДО-се / ДО-thе А-ньос.',
+    stressGuideRu: 'ТЕН-го / ДО-се А-ньос',
+    intonationNoteRu: 'Ñ в años произносится как мягкое «нь».',
+  },
+  {
+    id: 'p4',
+    spanish: 'Mi casa es grande.',
+    chunks: ['Mi casa', 'es grande.'],
+    transcriptionRu: 'Ми КА-са эс ГРАН-де.',
+    stressGuideRu: 'Ми КА-са / эс ГРАН-де',
+    intonationNoteRu: 'С в casa читается как К.',
+  },
+  {
+    id: 'p5',
+    spanish: 'Quiero un vaso de agua.',
+    chunks: ['Quiero', 'un vaso', 'de agua.'],
+    transcriptionRu: 'КЕ-ро ун БА-со де А-гуа.',
+    stressGuideRu: 'КЕ-ро / ун БА-со / де А-гуа',
+    intonationNoteRu: 'QU = К (U не читается). V = Б. GU перед A = гуа.',
+  },
+  {
+    id: 'p6',
+    spanish: 'Me gusta el chocolate.',
+    chunks: ['Me gusta', 'el chocolate.'],
+    transcriptionRu: 'Ме ГУС-та эль чо-ко-ЛА-те.',
+    stressGuideRu: 'Ме ГУС-та / эль чо-ко-ЛА-те',
+    intonationNoteRu: 'CH читается как Ч.',
+  },
+  {
+    id: 'p7',
+    spanish: 'El perro corre por el parque.',
+    chunks: ['El perro', 'corre', 'por el parque.'],
+    transcriptionRu: 'Эль ПЕ-РРО ко-РРЕР пор эль ПАР-ке.',
+    stressGuideRu: 'Эль ПЕ-РРО / ко-РРЕ / пор эль ПАР-ке',
+    intonationNoteRu: 'Два слова с раскатистым RR: perro и corre!',
+  },
+  {
+    id: 'p8',
+    spanish: 'Mi hermano va a la escuela.',
+    chunks: ['Mi hermano', 'va a la escuela.'],
+    transcriptionRu: 'Ми эр-МА-но ба а ла эс-КУЭ-ла.',
+    stressGuideRu: 'Ми эр-МА-но / ба а ла эс-КУЭ-ла',
+    intonationNoteRu: 'H в hermano не читается! V в va = Б.',
+  },
+  {
+    id: 'p9',
+    spanish: 'Hoy hace mucho calor.',
+    chunks: ['Hoy hace', 'mucho calor.'],
+    transcriptionRu: 'Ой А-се / А-thе МУ-чо ка-ЛОР.',
+    stressGuideRu: 'Ой А-се / МУ-чо ка-ЛОР',
+    intonationNoteRu: 'H в hoy и hace немая.',
+  },
+  {
+    id: 'p10',
+    spanish: 'Mañana voy al mercado.',
+    chunks: ['Mañana', 'voy al mercado.'],
+    transcriptionRu: 'ма-НЬЯ-на бой аль мер-КА-до.',
+    stressGuideRu: 'ма-НЬЯ-на / бой аль мер-КА-до',
+    intonationNoteRu: 'Ñ = нь, V = Б.',
+  },
+];
+
+export const ACCENT_EXERCISES: AccentExercise[] = [
+  {
+    id: 'acc_casa',
+    word: 'casa',
+    syllables: ['ca', 'sa'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Слова, оканчивающиеся на гласную, имеют ударение на предпоследний слог: КА-са.',
+  },
+  {
+    id: 'acc_amigo',
+    word: 'amigo',
+    syllables: ['a', 'mi', 'go'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Слово оканчивается на гласный O, поэтому ударение на предпоследний слог: а-МИ-го.',
+  },
+  {
+    id: 'acc_profesor',
+    word: 'profesor',
+    syllables: ['pro', 'fe', 'sor'],
+    correctStressedSyllableIndex: 2,
+    ruleExplanationRu: 'Слова, оканчивающиеся на согласную (кроме N и S), имеют ударение на ПОСЛЕДНИЙ слог: про-фе-СОР.',
+  },
+  {
+    id: 'acc_hotel',
+    word: 'hotel',
+    syllables: ['ho', 'tel'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Оканчивается на L (согласная не N/S), ударение на последний слог: о-ТЕЛЬ.',
+  },
+  {
+    id: 'acc_telefono',
+    word: 'teléfono',
+    syllables: ['te', 'lé', 'fo', 'no'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Графическое ударение (tilde) над É показывает точное место ударения: те-ЛЕ-фо-но.',
+  },
+  {
+    id: 'acc_musica',
+    word: 'música',
+    syllables: ['mú', 'si', 'ca'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Графический значок над Ú отменяет обычное правило: МУ-си-ка.',
+  },
+  {
+    id: 'acc_cancion',
+    word: 'canción',
+    syllables: ['can', 'ción'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Слова на -ción всегда имеют знак ударения на Ó: кан-СИОН.',
+  },
+  {
+    id: 'acc_dificil',
+    word: 'difícil',
+    syllables: ['di', 'fí', 'cil'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Графический значок указывает на ударную Í: ди-ФИ-силь.',
+  },
+  {
+    id: 'acc_examen',
+    word: 'examen',
+    syllables: ['e', 'xa', 'men'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Оканчивается на N, поэтому ударение на предпоследнем слоге: э-КСА-мен.',
+  },
+  {
+    id: 'acc_examenes',
+    word: 'exámenes',
+    syllables: ['e', 'xá', 'me', 'nes'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Во множественном числе появляется tilde для сохранения ударения: э-КСА-ме-нес.',
+  },
+  {
+    id: 'acc_ciudad',
+    word: 'ciudad',
+    syllables: ['ciu', 'dad'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Оканчивается на согласную D, ударение на последний слог: сью-ДАД.',
+  },
+  {
+    id: 'acc_lapiz',
+    word: 'lápiz',
+    syllables: ['lá', 'piz'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Оканчивается на Z, а знак tilde указывает ударение на первый слог: ЛА-пис.',
+  },
+  {
+    id: 'acc_pan',
+    word: 'pan',
+    syllables: ['pan'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Односложные слова не требуют графического ударения: ПАН.',
+  },
+  {
+    id: 'acc_cafe',
+    word: 'café',
+    syllables: ['ca', 'fé'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Оканчивается на гласную, а знак tilde указывает ударение на последний слог: ка-ФЕ.',
+  },
+  {
+    id: 'acc_arbol',
+    word: 'árbol',
+    syllables: ['ár', 'bol'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Оканчивается на L, а знак tilde переносит ударение на первый слог: АР-боль.',
+  },
+  {
+    id: 'acc_jardin',
+    word: 'jardín',
+    syllables: ['jar', 'dín'],
+    correctStressedSyllableIndex: 1,
+    ruleExplanationRu: 'Оканчивается на N с графическим значком tilde: хар-ДИН.',
+  },
+  {
+    id: 'acc_madre',
+    word: 'madre',
+    syllables: ['ma', 'dre'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Слово на гласную E, ударение на предпоследний слог: МА-дре.',
+  },
+  {
+    id: 'acc_espanol',
+    word: 'español',
+    syllables: ['es', 'pa', 'ñol'],
+    correctStressedSyllableIndex: 2,
+    ruleExplanationRu: 'Оканчивается на L (согласную не N/S), ударение на последний слог: эс-па-НЬОЛЬ.',
+  },
+  {
+    id: 'acc_facil',
+    word: 'fácil',
+    syllables: ['fá', 'cil'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Значок tilde над Á ставит ударение на первый слог: ФА-силь.',
+  },
+  {
+    id: 'acc_medico',
+    word: 'médico',
+    syllables: ['mé', 'di', 'co'],
+    correctStressedSyllableIndex: 0,
+    ruleExplanationRu: 'Значок tilde над É указывает ударение на 3-й слог с конца: МЕ-ди-ко.',
+  },
+];
+
+export const SHORT_TEXTS: ShortText[] = [
+  {
+    id: 'text_carlos',
+    title: 'Carlos y su día',
+    fullSpanish: 'Carlos vive en Madrid. Tiene doce años. Cada mañana va a la escuela. Por la tarde juega al fútbol con sus amigos.',
+    sentences: [
+      'Carlos vive en Madrid.',
+      'Tiene doce años.',
+      'Cada mañana va a la escuela.',
+      'Por la tarde juega al fútbol con sus amigos.',
+    ],
+    difficultWords: ['vive (v=б)', 'doce (c=с/th)', 'años (ñ=нь)', 'juega (j=х, gue=ге)'],
+  },
+  {
+    id: 'text_maria',
+    title: 'Un día de sol',
+    fullSpanish: 'Hoy es un día de sol. María pasea por el parque con su perro. El perro se llama Toby y corre mucho.',
+    sentences: [
+      'Hoy es un día de sol.',
+      'María pasea por el parque con su perro.',
+      'El perro se llama Toby y corre mucho.',
+    ],
+    difficultWords: ['Hoy (h немая)', 'parque (qu=к)', 'perro (rr раскат)', 'llama (ll=й)', 'corre (rr раскат)'],
+  },
+];
+
+export const TONGUE_TWISTERS: TongueTwister[] = [
+  {
+    id: 'tt_r',
+    title: 'Раскатистый R / RR',
+    targetSound: 'R / RR',
+    spanish: 'Erre con erre guitarra, erre con erre carril, rápido ruedan los carros del ferrocarril.',
+    transcriptionRu: 'Э-рре кон э-рре ги-ТА-рра, э-рре кон э-рре ка-РРИЛЬ, РА-пи-до РУЭ-дан лос КА-ррос дэль фе-рро-ка-РРИЛЬ.',
+    phoneticTipRu: 'Максимально тренируйте кончик языка для вибрирующего звука RR!',
+  },
+  {
+    id: 'tt_j',
+    title: 'Звук J (Х)',
+    targetSound: 'J',
+    spanish: 'Ja, je, ji, jo, ju, el hijo de José juega en el jardín.',
+    transcriptionRu: 'Ха, хе, хи, хо, ху, эль И-хо де хо-СЕ ХУЭ-га эн эль хар-ДИН.',
+    phoneticTipRu: 'Произносите Х глубоко из гортани. Буква H в hijo не читается!',
+  },
+  {
+    id: 'tt_ch',
+    title: 'Звук CH',
+    targetSound: 'CH',
+    spanish: 'Pancha plancha con cuatro planchas, ¿con cuántas planchas plancha Pancha?',
+    transcriptionRu: 'ПАН-ча ПЛАН-ча кон КУА-тро ПЛАН-час, кон КУАН-тас ПЛАН-час ПЛАН-ча ПАН-ча?',
+    phoneticTipRu: 'Чётко выговаривайте Ч во всех словах.',
+  },
+];
+
+export const QUIZ_CHOICES: QuizChoice[] = [
+  {
+    id: 'qc_queso',
+    word: 'queso',
+    options: ['кесо', 'куэсо', 'хесо', 'квесо'],
+    correctIndex: 0,
+    explanationRu: 'В сочетании QU буква U не произносится! queso читается как «кесо».',
+  },
+  {
+    id: 'qc_hola',
+    word: 'hola',
+    options: ['хола', 'ола', 'гола', 'вола'],
+    correctIndex: 1,
+    explanationRu: 'Буква H в испанском языке не читается. hola произносится как «ола».',
+  },
+  {
+    id: 'qc_jamon',
+    word: 'jamón',
+    options: ['джамон', 'хамон', 'йамон', 'гамон'],
+    correctIndex: 1,
+    explanationRu: 'Буква J произносится как глубокий твёрдый звук «х». jamón = хамон.',
+  },
+  {
+    id: 'qc_pollo',
+    word: 'pollo',
+    options: ['поло', 'пойо', 'похо', 'пошо'],
+    correctIndex: 1,
+    explanationRu: 'Двойная LL читается как русское «й». pollo = пойо.',
+  },
+  {
+    id: 'qc_guitarra',
+    word: 'guitarra',
+    options: ['гуитарра', 'гитарра', 'витарра', 'хитарра'],
+    correctIndex: 1,
+    explanationRu: 'В сочетании GUI буква U немая. guitarra = гитарра с раскатистым RR.',
+  },
+  {
+    id: 'qc_pinguino',
+    word: 'pingüino',
+    options: ['пингино', 'пингуино', 'пинхино', 'пинкино'],
+    correctIndex: 1,
+    explanationRu: 'Две точки над Ü (GÜ) обязывают произносить звук У! pingüino = пингуино.',
+  },
+  {
+    id: 'qc_hijo',
+    word: 'hijo',
+    options: ['хихо', 'ихо', 'гихо', 'джихо'],
+    correctIndex: 1,
+    explanationRu: 'Буква H не читается, а J произносится как Х! hijo = ихо.',
+  },
+  {
+    id: 'qc_guerra',
+    word: 'guerra',
+    options: ['гуэрра', 'герра', 'херра', 'верра'],
+    correctIndex: 1,
+    explanationRu: 'В сочетании GUE буква U немая и не читается! guerra = герра.',
+  },
+  {
+    id: 'qc_cine',
+    word: 'cine',
+    options: ['чине', 'кине', 'сине', 'хине'],
+    correctIndex: 2,
+    explanationRu: 'Буква C перед I произносится как С (или межзубный th)! cine = сине.',
+  },
+  {
+    id: 'qc_zapato',
+    word: 'zapato',
+    options: ['жапато', 'сапато', 'капато', 'чапато'],
+    correctIndex: 1,
+    explanationRu: 'Буква Z в испанском читается как С (в Испании как межзубный th). zapato = сапато.',
+  },
+  {
+    id: 'qc_vino',
+    word: 'vino',
+    options: ['вино', 'бино', 'фино', 'гино'],
+    correctIndex: 1,
+    explanationRu: 'Буква V в испанском читается как звук Б! vino = бино.',
+  },
+  {
+    id: 'qc_nino',
+    word: 'niño',
+    options: ['нино', 'ниньо', 'нижо', 'нихо'],
+    correctIndex: 1,
+    explanationRu: 'Буква Ñ со значком тильда читается как мягкое НЬ! niño = ниньо.',
+  },
+  {
+    id: 'qc_cerveza',
+    word: 'cerveza',
+    options: ['червеза', 'сербеса', 'кервеза', 'сервеза'],
+    correctIndex: 1,
+    explanationRu: 'C перед E читается как С, V читается как Б, Z читается как С! cerveza = сербеса.',
+  },
+  {
+    id: 'qc_gente',
+    word: 'gente',
+    options: ['генте', 'хенте', 'йенте', 'дженте'],
+    correctIndex: 1,
+    explanationRu: 'Буква G перед E читается как твёрдый гортанный Х! gente = хенте.',
+  },
+  {
+    id: 'qc_jardin',
+    word: 'jardín',
+    options: ['жардин', 'хардин', 'гардин', 'ярдин'],
+    correctIndex: 1,
+    explanationRu: 'Буква J читается как испанский звук Х! jardín = хардин.',
+  },
+  {
+    id: 'qc_calle',
+    word: 'calle',
+    options: ['кале', 'кайе', 'каже', 'кахе'],
+    correctIndex: 1,
+    explanationRu: 'LL читается как Й! calle = кайе.',
+  },
+  {
+    id: 'qc_quesadilla',
+    word: 'quesadilla',
+    options: ['куэсадила', 'кесадийя', 'квесадила', 'хесадилья'],
+    correctIndex: 1,
+    explanationRu: 'QU читается как К, a LL читается как Й! quesadilla = кесадийя.',
+  },
+  {
+    id: 'qc_piscina',
+    word: 'piscina',
+    options: ['пискина', 'пишина', 'писина', 'пичина'],
+    correctIndex: 2,
+    explanationRu: 'Сочетание SC перед I произносится как протяжный звук С! piscina = писина.',
+  },
+  {
+    id: 'qc_corazon',
+    word: 'corazón',
+    options: ['коразон', 'корасон', 'чорасон', 'хорасон'],
+    correctIndex: 1,
+    explanationRu: 'C перед O читается как К, a Z читается как С! corazón = корасон.',
+  },
+  {
+    id: 'qc_hola',
+    word: 'hola',
+    options: ['хола', 'ола', 'гола', 'жола'],
+    correctIndex: 1,
+    explanationRu: 'Буква H не читается вообще! hola = ола.',
+  },
+  {
+    id: 'qc_queso',
+    word: 'queso',
+    options: ['куэсо', 'кесо', 'чесо', 'хесо'],
+    correctIndex: 1,
+    explanationRu: 'В сочетании QU буква U не читается! queso = кесо.',
+  },
+];
+
+export const QUIZ_FIND_INCORRECT: QuizFindIncorrect[] = [
+  {
+    id: 'qfi_1',
+    items: [
+      { word: 'hola', transcriptionRu: 'ола', isCorrectPronunciation: true },
+      { word: 'jamón', transcriptionRu: 'хамон', isCorrectPronunciation: true },
+      { word: 'queso', transcriptionRu: 'куэсо', isCorrectPronunciation: false },
+      { word: 'niño', transcriptionRu: 'ниньо', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 2,
+    explanationRu: 'queso произносится примерно как «кесо». Буква U в сочетании QU не читается.',
+  },
+  {
+    id: 'qfi_2',
+    items: [
+      { word: 'hijo', transcriptionRu: 'хихо', isCorrectPronunciation: false },
+      { word: 'gato', transcriptionRu: 'гато', isCorrectPronunciation: true },
+      { word: 'vino', transcriptionRu: 'бино', isCorrectPronunciation: true },
+      { word: 'calle', transcriptionRu: 'кайе', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 0,
+    explanationRu: 'hijo произносится как «ихо». Буква H немая и не читается!',
+  },
+  {
+    id: 'qfi_3',
+    items: [
+      { word: 'guerra', transcriptionRu: 'герра', isCorrectPronunciation: true },
+      { word: 'guitarra', transcriptionRu: 'гуитарра', isCorrectPronunciation: false },
+      { word: 'rojo', transcriptionRu: 'рохо', isCorrectPronunciation: true },
+      { word: 'cena', transcriptionRu: 'сена', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'guitarra произносится как «гитарра». В GU перед I буква U не читается.',
+  },
+  {
+    id: 'qfi_4',
+    items: [
+      { word: 'vino', transcriptionRu: 'вино', isCorrectPronunciation: false },
+      { word: 'casa', transcriptionRu: 'каса', isCorrectPronunciation: true },
+      { word: 'perro', transcriptionRu: 'перро', isCorrectPronunciation: true },
+      { word: 'mesa', transcriptionRu: 'меса', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 0,
+    explanationRu: 'vino произносится через звук Б: «бино». Буквы V и B произносятся одинаково.',
+  },
+  {
+    id: 'qfi_5',
+    items: [
+      { word: 'silla', transcriptionRu: 'сила', isCorrectPronunciation: false },
+      { word: 'taco', transcriptionRu: 'тако', isCorrectPronunciation: true },
+      { word: 'sol', transcriptionRu: 'соль', isCorrectPronunciation: true },
+      { word: 'pan', transcriptionRu: 'пан', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 0,
+    explanationRu: 'silla произносится как «сийо». Двойная LL читается как русское Й.',
+  },
+  {
+    id: 'qfi_6',
+    items: [
+      { word: 'zapato', transcriptionRu: 'сапато', isCorrectPronunciation: true },
+      { word: 'cine', transcriptionRu: 'кине', isCorrectPronunciation: false },
+      { word: 'agua', transcriptionRu: 'агуа', isCorrectPronunciation: true },
+      { word: 'libro', transcriptionRu: 'либро', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'cine произносится как «сине». Буква C перед I читается как С.',
+  },
+  {
+    id: 'qfi_7',
+    items: [
+      { word: 'gente', transcriptionRu: 'генте', isCorrectPronunciation: false },
+      { word: 'jardín', transcriptionRu: 'хардин', isCorrectPronunciation: true },
+      { word: 'pollo', transcriptionRu: 'пойо', isCorrectPronunciation: true },
+      { word: 'mano', transcriptionRu: 'мано', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 0,
+    explanationRu: 'gente произносится как «хенте». G перед E даёт твёрдый звук Х.',
+  },
+  {
+    id: 'qfi_8',
+    items: [
+      { word: 'hola', transcriptionRu: 'ола', isCorrectPronunciation: true },
+      { word: 'hora', transcriptionRu: 'хора', isCorrectPronunciation: false },
+      { word: 'taxi', transcriptionRu: 'такси', isCorrectPronunciation: true },
+      { word: 'foto', transcriptionRu: 'фото', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'hora произносится как «ора». Буква H всегда немая!',
+  },
+  {
+    id: 'qfi_9',
+    items: [
+      { word: 'cerveza', transcriptionRu: 'сербеса', isCorrectPronunciation: true },
+      { word: 'verde', transcriptionRu: 'верде', isCorrectPronunciation: false },
+      { word: 'amigo', transcriptionRu: 'амиго', isCorrectPronunciation: true },
+      { word: 'madre', transcriptionRu: 'мадре', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'verde читается как «берде». V произносится как испанский звук Б.',
+  },
+  {
+    id: 'qfi_10',
+    items: [
+      { word: 'queso', transcriptionRu: 'кесо', isCorrectPronunciation: true },
+      { word: 'catorce', transcriptionRu: 'каторсе', isCorrectPronunciation: true },
+      { word: 'cinco', transcriptionRu: 'чинко', isCorrectPronunciation: false },
+      { word: 'cero', transcriptionRu: 'серо', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 2,
+    explanationRu: 'cinco произносится как «синко». C перед I даёт звук С, а не Ч.',
+  },
+  {
+    id: 'qfi_11',
+    items: [
+      { word: 'pingüino', transcriptionRu: 'пингуино', isCorrectPronunciation: true },
+      { word: 'agua', transcriptionRu: 'акуа', isCorrectPronunciation: false },
+      { word: 'gato', transcriptionRu: 'гато', isCorrectPronunciation: true },
+      { word: 'fuego', transcriptionRu: 'фуэго', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'agua произносится как «агуа». G перед U даёт звонкое Г.',
+  },
+  {
+    id: 'qfi_12',
+    items: [
+      { word: 'padre', transcriptionRu: 'падре', isCorrectPronunciation: true },
+      { word: 'hermano', transcriptionRu: 'хермано', isCorrectPronunciation: false },
+      { word: 'tío', transcriptionRu: 'тио', isCorrectPronunciation: true },
+      { word: 'abuelo', transcriptionRu: 'абуэло', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'hermano читается как «эрмано». Буква H не звучит.',
+  },
+  {
+    id: 'qfi_13',
+    items: [
+      { word: 'comer', transcriptionRu: 'комер', isCorrectPronunciation: true },
+      { word: 'trabajar', transcriptionRu: 'трабахар', isCorrectPronunciation: true },
+      { word: 'jugar', transcriptionRu: 'джугар', isCorrectPronunciation: false },
+      { word: 'vivir', transcriptionRu: 'бибир', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 2,
+    explanationRu: 'jugar читается как «хугар». J произносится как Х.',
+  },
+  {
+    id: 'qfi_14',
+    items: [
+      { word: 'rojo', transcriptionRu: 'рохо', isCorrectPronunciation: true },
+      { word: 'blanco', transcriptionRu: 'бланко', isCorrectPronunciation: true },
+      { word: 'azul', transcriptionRu: 'асуль', isCorrectPronunciation: true },
+      { word: 'verde', transcriptionRu: 'верде', isCorrectPronunciation: false },
+    ],
+    incorrectIndex: 3,
+    explanationRu: 'verde читается как «берде». Буква V читается как Б.',
+  },
+  {
+    id: 'qfi_15',
+    items: [
+      { word: 'lunes', transcriptionRu: 'лунес', isCorrectPronunciation: true },
+      { word: 'jueves', transcriptionRu: 'хуэбес', isCorrectPronunciation: true },
+      { word: 'viernes', transcriptionRu: 'биернес', isCorrectPronunciation: true },
+      { word: 'domingo', transcriptionRu: 'джаминго', isCorrectPronunciation: false },
+    ],
+    incorrectIndex: 3,
+    explanationRu: 'domingo читается как «доминго». Буква D произносится как Д.',
+  },
+  {
+    id: 'qfi_16',
+    items: [
+      { word: 'baño', transcriptionRu: 'баньо', isCorrectPronunciation: true },
+      { word: 'cocina', transcriptionRu: 'косина', isCorrectPronunciation: true },
+      { word: 'garaje', transcriptionRu: 'гарахе', isCorrectPronunciation: true },
+      { word: 'salón', transcriptionRu: 'шалон', isCorrectPronunciation: false },
+    ],
+    incorrectIndex: 3,
+    explanationRu: 'salón читается как «салон». Буква S даёт чёткий звук С.',
+  },
+  {
+    id: 'qfi_17',
+    items: [
+      { word: 'llamar', transcriptionRu: 'йамар', isCorrectPronunciation: true },
+      { word: 'llegar', transcriptionRu: 'легар', isCorrectPronunciation: false },
+      { word: 'llevar', transcriptionRu: 'йебар', isCorrectPronunciation: true },
+      { word: 'llover', transcriptionRu: 'йобер', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'llegar произносится как «йегар». Двойное LL даёт звук Й.',
+  },
+  {
+    id: 'qfi_18',
+    items: [
+      { word: 'joven', transcriptionRu: 'хобен', isCorrectPronunciation: true },
+      { word: 'viejo', transcriptionRu: 'виехо', isCorrectPronunciation: false },
+      { word: 'feliz', transcriptionRu: 'фелис', isCorrectPronunciation: true },
+      { word: 'triste', transcriptionRu: 'тристе', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 1,
+    explanationRu: 'viejo читается как «биехо». V = Б, J = Х.',
+  },
+  {
+    id: 'qfi_19',
+    items: [
+      { word: 'cerca', transcriptionRu: 'серка', isCorrectPronunciation: true },
+      { word: 'lejos', transcriptionRu: 'лехос', isCorrectPronunciation: true },
+      { word: 'izquierda', transcriptionRu: 'изкьерда', isCorrectPronunciation: false },
+      { word: 'derecha', transcriptionRu: 'дереча', isCorrectPronunciation: true },
+    ],
+    incorrectIndex: 2,
+    explanationRu: 'izquierda читается как «искьерда». Z даёт звук С.',
+  },
+  {
+    id: 'qfi_20',
+    items: [
+      { word: 'gracias', transcriptionRu: 'грасиас', isCorrectPronunciation: true },
+      { word: 'por favor', transcriptionRu: 'пор фабор', isCorrectPronunciation: true },
+      { word: 'de nada', transcriptionRu: 'де нада', isCorrectPronunciation: true },
+      { word: 'hasta luego', transcriptionRu: 'хаста луэго', isCorrectPronunciation: false },
+    ],
+    incorrectIndex: 3,
+    explanationRu: 'hasta luego читается как «аста луэго». H не произносится.',
+  },
+];

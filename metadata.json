@@ -1,0 +1,10 @@
+{
+  "name": "HolaFONETICA A1",
+  "description": "Тренировка и проверка испанского произношения и фонетики уровня A1.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
